@@ -1,6 +1,14 @@
 Changelog
 =========
 
+26.12
+-----
+
+* New endpoint `GET /0.1/metrics`: Prometheus metrics, without authentication,
+  only for loopback clients; `rest_api.authorized_subnets` does not apply. It
+  is served by the `metrics` plugin, disabled by default; enable it with
+  `enabled_plugins: {metrics: true}`.
+
 26.08
 -----
 
