@@ -5,7 +5,7 @@ from functools import wraps
 
 from flask import abort, request
 from netaddr import IPAddress
-from xivo.flask.metrics import init_flask_metrics
+from xivo.flask.metrics.plugin import init_flask_metrics
 
 
 def verify_loopback(func):

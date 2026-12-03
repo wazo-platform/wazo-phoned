@@ -1,0 +1,15 @@
+paths:
+  /metrics:
+    get:
+      summary: Get Prometheus metrics
+      description: 'No authentication: only answers loopback clients.'
+      operationId: get_metrics
+      tags:
+        - metrics
+      produces:
+        - text/plain
+      responses:
+        '200':
+          description: Metrics in the Prometheus text format
+        '403':
+          description: The client is not on loopback
