@@ -12,7 +12,7 @@ from prometheus_client import CollectorRegistry
 from ..plugins.metrics.plugin import Plugin
 
 
-class TestMetricsRestrictedToLocalAndAuthorizedSubnets(TestCase):
+class TestMetricsRestrictedToLoopback(TestCase):
     @patch('prometheus_client.REGISTRY', CollectorRegistry())
     def setUp(self):
         app = Flask('test')
@@ -28,12 +28,12 @@ class TestMetricsRestrictedToLocalAndAuthorizedSubnets(TestCase):
 
             assert_that(response.status_code, equal_to(200), remote_addr)
 
-    def test_metrics_from_an_authorized_subnet(self):
+    def test_metrics_refused_from_an_authorized_subnet(self):
         response = self.client.get(
             '/0.1/metrics', environ_base={'REMOTE_ADDR': '192.168.1.2'}
         )
 
-        assert_that(response.status_code, equal_to(200))
+        assert_that(response.status_code, equal_to(403))
 
     def test_metrics_from_another_subnet(self):
         response = self.client.get(

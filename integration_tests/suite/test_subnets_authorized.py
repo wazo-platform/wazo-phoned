@@ -53,11 +53,6 @@ class TestSubnetsAuthorized(BasePhonedIntegrationTest):
         )
         assert_that(result.status_code, equal_to(403))
 
-    def test_that_authorized_subnets_do_not_allowed_other_subnets_on_metrics(self):
-        response = self.get_metrics_result()
-
-        assert_that(response.status_code, equal_to(403))
-
     def test_that_authorized_subnets_do_not_allowed_other_subnets_on_ssl_lookup(self):
         response = self.get_ssl_lookup_result(
             vendor=VALID_VENDOR,
